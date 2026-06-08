@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مساري — Business Model Canvas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #130A2E;
+  --navy2:  #1E1050;
+  --navy3:  #2A1570;
+  --purple: #7B3FE4;
+  --indigo: #4B6EF5;
+  --gold:   #F5A623;
+  --light:  #C4B0FF;
+  --muted:  #9B8EC4;
+  --white:  #FFFFFF;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Cairo',sans-serif;
+  background:var(--navy);
+  color:var(--white);
+  min-height:100vh;
+}
+
+/* ── HEADER ── */
+header {
+  padding:48px 6% 40px;
+  border-bottom:1px solid rgba(123,63,228,.2);
+  display:flex; align-items:center; gap:20px;
+}
+.logo-icon {
+  width:56px; height:56px; border-radius:16px;
+  background:var(--purple);
+  display:flex; align-items:center; justify-content:center;
+  font-size:28px; font-weight:900; flex-shrink:0;
+}
+header h1 { font-size:28px; font-weight:900; }
+header p  { font-size:14px; color:var(--muted); margin-top:2px; }
+.bmc-badge {
+  margin-right:auto;
+  background:rgba(123,63,228,.15);
+  border:1px solid rgba(123,63,228,.35);
+  color:var(--light);
+  font-size:12px; font-weight:700;
+  padding:6px 20px; border-radius:50px;
+  letter-spacing:1.5px;
+}
+
+/* ── CANVAS GRID ── */
+main { padding:40px 4%; }
+
+/* Big grid — desktop */
+.canvas {
+  display:grid;
+  gap:14px;
+  grid-template-areas:
+    "partners activities vp relations segments"
+    "partners resources  vp channels  segments"
+    "cost     cost       cost revenue revenue";
+  grid-template-columns: 1fr 1fr 1.3fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr auto;
+}
+
+/* cards */
+.cell {
+  background:var(--navy2);
+  border-radius:16px;
+  padding:22px 20px;
+  border:1px solid rgba(255,255,255,.05);
+  position:relative;
+  overflow:hidden;
+}
+.cell::before {
+  content:'';
+  position:absolute; top:0; right:0; left:0; height:3px;
+}
+.cell.c-purple::before  { background:var(--purple); }
+.cell.c-indigo::before  { background:var(--indigo); }
+.cell.c-gold::before    { background:var(--gold); }
+.cell.c-teal::before    { background:#2DD4BF; }
+.cell.c-pink::before    { background:#E040FB; }
+
+.cell-icon { font-size:22px; margin-bottom:10px; display:block; }
+.cell-title {
+  font-size:13px; font-weight:700; color:var(--light);
+  text-transform:uppercase; letter-spacing:1px;
+  margin-bottom:14px;
+  display:flex; align-items:center; gap:8px;
+}
+.cell-title span { font-size:16px; }
+
+/* list items */
+.cell ul { list-style:none; display:flex; flex-direction:column; gap:7px; }
+.cell ul li {
+  font-size:12.5px; line-height:1.55; color:#D4C8FF;
+  padding-right:14px; position:relative;
+}
+.cell ul li::before {
+  content:'';
+  position:absolute; right:0; top:7px;
+  width:5px; height:5px; border-radius:50%;
+  background:var(--purple);
+}
+
+/* value prop special */
+.cell.vp { grid-area:vp; }
+.vp .cell-title { font-size:14px; }
+.vp-group { margin-bottom:16px; }
+.vp-group-label {
+  font-size:11px; font-weight:700;
+  color:var(--gold);
+  text-transform:uppercase; letter-spacing:1px;
+  margin-bottom:8px;
+}
+.vp ul li::before { background:var(--gold); }
+
+/* bottom row */
+.cell.cost    { grid-area:cost; }
+.cell.revenue { grid-area:revenue; }
+.bottom-grid {
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:10px; margin-top:10px;
+}
+.rev-group { background:var(--navy3); border-radius:10px; padding:14px; }
+.rev-group-label {
+  font-size:10px; font-weight:700; color:var(--gold);
+  text-transform:uppercase; letter-spacing:1px; margin-bottom:8px;
+}
+.rev-group ul li::before { background:var(--gold); }
+
+/* cost 2-col */
+.cost-inner {
+  display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;
+}
+.cost-tag {
+  background:rgba(123,63,228,.12);
+  border:1px solid rgba(123,63,228,.2);
+  border-radius:8px; padding:9px 14px;
+  font-size:12px; color:var(--light);
+}
+
+/* grid-areas */
+.cell.partners  { grid-area:partners; }
+.cell.activities{ grid-area:activities; }
+.cell.resources { grid-area:resources; }
+.cell.relations { grid-area:relations; }
+.cell.channels  { grid-area:channels; }
+.cell.segments  { grid-area:segments; }
+
+/* impact section */
+.impact {
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.impact-card {
+  background:var(--navy2);
+  border-radius:16px; padding:24px 22px;
+  border:1px solid rgba(255,255,255,.05);
+  position:relative; overflow:hidden;
+}
+.impact-card::before {
+  content:''; position:absolute; top:0; right:0; left:0; height:3px;
+}
+.impact-card.edu::before   { background:var(--purple); }
+.impact-card.social::before{ background:var(--indigo); }
+.impact-card.eco::before   { background:var(--gold); }
+.impact-label {
+  font-size:11px; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; margin-bottom:14px;
+}
+.impact-card.edu   .impact-label { color:#C4B0FF; }
+.impact-card.social .impact-label{ color:#A5B4FC; }
+.impact-card.eco   .impact-label { color:var(--gold); }
+
+/* footer */
+footer {
+  margin-top:48px; padding:24px 6%;
+  border-top:1px solid rgba(123,63,228,.15);
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:12px; color:var(--muted);
+}
+.dots { display:flex; gap:6px; }
+.dot  { width:8px; height:8px; border-radius:50%; }
+
+/* ── RESPONSIVE ── */
+@media (max-width:1100px) {
+  .canvas {
+    grid-template-areas:
+      "partners  activities"
+      "partners  resources"
+      "vp        vp"
+      "relations segments"
+      "channels  segments"
+      "cost      cost"
+      "revenue   revenue";
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto;
+  }
+  .bottom-grid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:640px) {
+  .canvas { grid-template-columns:1fr; grid-template-areas:"partners""activities""resources""vp""relations""channels""segments""cost""revenue"; }
+  .impact { grid-template-columns:1fr; }
+  .bottom-grid { grid-template-columns:1fr 1fr; }
+  .cost-inner { grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-icon">M</div>
+  <div>
+    <h1>مساري</h1>
+    <p>دليلك الذكي من الاختيار إلى النجاح</p>
+  </div>
+  <div class="bmc-badge">BUSINESS MODEL CANVAS</div>
+</header>
+
+<main>
+<div class="canvas">
+
+  <!-- KEY PARTNERS -->
+  <div class="cell partners c-purple">
+    <div class="cell-title"><span>🤝</span> الشركاء الرئيسيون</div>
+    <ul>
+      <li>الجامعات والكليات</li>
+      <li>المدارس الثانوية والمعاهد</li>
+      <li>مقدمو المنح والمؤسسات</li>
+      <li>شركات التكنولوجيا التعليمية</li>
+      <li>Huawei ICT Academy</li>
+      <li>أصحاب العمل والمُجنِّدون</li>
+      <li>شبكات الخريجين</li>
+      <li>وكالات التعليم الحكومية</li>
+      <li>مزودو الشهادات (Google, Microsoft, AWS)</li>
+      <li>مزودو خدمات الذكاء الاصطناعي والسحابة</li>
+    </ul>
+  </div>
+
+  <!-- KEY ACTIVITIES -->
+  <div class="cell activities c-indigo">
+    <div class="cell-title"><span>⚙️</span> الأنشطة الرئيسية</div>
+    <ul>
+      <li>تقييم المسار المهني بالذكاء الاصطناعي</li>
+      <li>تجميع المنح الدراسية ومطابقتها</li>
+      <li>توليد خرائط طريق مخصصة</li>
+      <li>تتبع تقدم الطلاب</li>
+      <li>إنشاء محتوى الخريجين</li>
+      <li>دعم المساعد الذكي والدردشة</li>
+      <li>تحليل بيانات سوق العمل</li>
+      <li>تنسيق مسارات الجامعات والمهن</li>
+      <li>صيانة المنصة وتحديثها</li>
+      <li>إدارة الشراكات</li>
+    </ul>
+  </div>
+
+  <!-- VALUE PROPOSITION -->
+  <div class="cell vp c-gold">
+    <div class="cell-title"><span>🎁</span> عروض القيمة</div>
+    <div class="vp-group">
+      <div class="vp-group-label">للطلاب</div>
+      <ul>
+        <li>اكتشاف المسار المهني الصحيح</li>
+        <li>خرائط طريق أكاديمية ومهنية مخصصة</li>
+        <li>فرص المنح الدراسية في مكان واحد</li>
+        <li>توجيه مهني 24/7 بالذكاء الاصطناعي</li>
+        <li>رؤى سوق العمل في الوقت الفعلي</li>
+        <li>إرشاد الخريجين والإلهام</li>
+        <li>تتبع التقدم نحو الأهداف</li>
+      </ul>
+    </div>
+    <div class="vp-group">
+      <div class="vp-group-label">للمدارس والجامعات</div>
+      <ul>
+        <li>تحسين معدلات نجاح الطلاب</li>
+        <li>نتائج جاهزية مهنية أفضل</li>
+        <li>تحليلات تفاعل الطلاب</li>
+      </ul>
+    </div>
+    <div class="vp-group">
+      <div class="vp-group-label">لأصحاب العمل</div>
+      <ul>
+        <li>الوصول إلى المواهب الجاهزة مهنياً</li>
+        <li>تطوير خط أنابيب المواهب</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CUSTOMER RELATIONS -->
+  <div class="cell relations c-teal">
+    <div class="cell-title"><span>❤️</span> علاقات العملاء</div>
+    <ul>
+      <li>توجيه شخصي بالذكاء الاصطناعي</li>
+      <li>منصة جوال للخدمة الذاتية</li>
+      <li>دعم المجتمع والتعلم بين الأقران</li>
+      <li>برامج إرشاد الخريجين</li>
+      <li>تفاعل بالبريد الإلكتروني والإشعارات</li>
+      <li>إدارة حسابات مؤسسية مخصصة</li>
+    </ul>
+  </div>
+
+  <!-- CUSTOMER SEGMENTS -->
+  <div class="cell segments c-pink">
+    <div class="cell-title"><span>👥</span> شرائح العملاء</div>
+    <div style="margin-bottom:12px;">
+      <div style="font-size:10px;font-weight:700;color:#E040FB;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">رئيسية</div>
+      <ul>
+        <li>طلاب المرحلة الثانوية</li>
+        <li>طلاب الجامعات</li>
+        <li>الخريجون الجدد</li>
+      </ul>
+    </div>
+    <div style="margin-bottom:12px;">
+      <div style="font-size:10px;font-weight:700;color:#CE93D8;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">ثانوية</div>
+      <ul>
+        <li>الآباء والأمهات</li>
+        <li>المعلمون والمرشدون</li>
+        <li>المؤسسات التعليمية</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;color:#CE93D8;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">ثالثية</div>
+      <ul>
+        <li>أصحاب العمل والمجندون</li>
+        <li>منظمات المنح</li>
+        <li>برامج التعليم الحكومية</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KEY RESOURCES -->
+  <div class="cell resources c-indigo">
+    <div class="cell-title"><span>⭐</span> الموارد الرئيسية</div>
+    <ul>
+      <li>محرك توصيات الذكاء الاصطناعي</li>
+      <li>خوارزميات التقييم المهني</li>
+      <li>قاعدة بيانات المنح الدراسية</li>
+      <li>إطار خرائط طريق الطلاب</li>
+      <li>مكتبة محتوى الخريجين</li>
+      <li>بيانات المستخدمين والتحليلات</li>
+      <li>تطبيق الجوال</li>
+      <li>البنية التحتية السحابية</li>
+      <li>المحتوى التعليمي</li>
+      <li>فرق التطوير والدعم</li>
+    </ul>
+  </div>
+
+  <!-- CHANNELS -->
+  <div class="cell channels c-teal">
+    <div class="cell-title"><span>🚀</span> القنوات</div>
+    <ul>
+      <li>تطبيق الجوال (iOS و Android)</li>
+      <li>المنصة الإلكترونية</li>
+      <li>المؤسسات التعليمية</li>
+      <li>حملات وسائل التواصل الاجتماعي</li>
+      <li>معارض التوظيف والتعليم</li>
+      <li>سفراء الخريجين</li>
+      <li>الشراكات المدرسية</li>
+      <li>النشرات الإخبارية بالبريد الإلكتروني</li>
+    </ul>
+  </div>
+
+  <!-- COST STRUCTURE -->
+  <div class="cell cost c-purple">
+    <div class="cell-title"><span>💰</span> هيكل التكاليف</div>
+    <div class="cost-inner">
+      <div class="cost-tag">البنية التحتية للذكاء الاصطناعي والسحابة</div>
+      <div class="cost-tag">تطوير البرمجيات</div>
+      <div class="cost-tag">اكتساب البيانات وصيانتها</div>
+      <div class="cost-tag">التسويق واكتساب المستخدمين</div>
+      <div class="cost-tag">إدارة الشراكات</div>
+      <div class="cost-tag">دعم العملاء</div>
+      <div class="cost-tag">إنشاء المحتوى</div>
+      <div class="cost-tag">الأمن والامتثال</div>
+      <div class="cost-tag">البحث والتحليلات</div>
+    </div>
+  </div>
+
+  <!-- REVENUE STREAMS -->
+  <div class="cell revenue c-gold">
+    <div class="cell-title"><span>💵</span> تدفقات الإيرادات</div>
+    <div class="bottom-grid">
+      <div class="rev-group">
+        <div class="rev-group-label">B2C</div>
+        <ul>
+          <li>نموذج Freemium</li>
+          <li>اشتراك التوجيه المهني المميز</li>
+          <li>خطط التدريب المتقدم بالذكاء الاصطناعي</li>
+          <li>حزم التحضير للشهادات</li>
+        </ul>
+      </div>
+      <div class="rev-group">
+        <div class="rev-group-label">B2B</div>
+        <ul>
+          <li>تراخيص المدارس والجامعات</li>
+          <li>لوحات معلومات مؤسسية</li>
+          <li>تحليلات نجاح الطلاب</li>
+        </ul>
+      </div>
+      <div class="rev-group">
+        <div class="rev-group-label">B2B2C</div>
+        <ul>
+          <li>المنح الدراسية المدعومة</li>
+          <li>توليد عملاء محتملين للجامعات</li>
+          <li>حزم توظيف أصحاب العمل</li>
+          <li>البرامج والدورات المميزة</li>
+        </ul>
+      </div>
+      <div class="rev-group">
+        <div class="rev-group-label">إضافية</div>
+        <ul>
+          <li>تقارير التقييم المهني</li>
+          <li>عضويات شبكة الخريجين</li>
+          <li>جلسات التدريب المهني</li>
+          <li>الإعلانات من شركاء التعليم</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /canvas -->
+
+<!-- IMPACT -->
+<div class="impact">
+  <div class="impact-card edu">
+    <div class="impact-label">🎓 الأثر التعليمي</div>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+      <li style="font-size:13px;color:#D4C8FF;padding-right:14px;position:relative;">
+        <span style="position:absolute;right:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--purple);display:block;"></span>
+        زيادة الوصول إلى المنح الدراسية
+      </li>
+      <li style="font-size:13px;color:#D4C8FF;padding-right:14px;position:relative;">
+        <span style="position:absolute;right:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--purple);display:block;"></span>
+        اتخاذ قرارات مهنية أفضل
+      </li>
+      <li style="font-size:13px;color:#D4C8FF;padding-right:14px;position:relative;">
+        <span style="position:absolute;right:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--purple);display:block;"></span>
+        زيادة القبول في الجامعات
+      </li>
+      <li style="font-size:13px;color:#D4C8FF;padding-right:14px;position:relative;">
+        <span style="position:absolute;right:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--purple);display:block;"></span>
+        تحسين قابلية التوظيف
+      </li>
+    </ul>
+  </div>
+  <div class="impact-card social">
+    <div class="impact-label">🌍 الأثر الاجتماعي</div>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+      <li style="font-size:13px;color:#D4C8FF;padding-right:14px;position:relative;">
+        <span style="position:absolute;right:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--indigo);display:block;"></span>
+        وصول متساوٍ للتوجيه المهني
+      </li>
+      <li style="font-size:13px;color:#D4C8FF;padding-right:14px;position:relative;">
+        <span style="position:absolute;right:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--indigo);display:block;"></span>
+        تقليص الفجوة بين التعليم والتوظيف
+      </li>
+      <li style="font-size:13px;color:#D4C8FF;padding-right:14px;position:relative;">
+        <span style="position:absolute;right:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--indigo);display:block;"></span>
+        زيادة محو الأمية الرقمية
+      </li>
+    </ul>
+  </div>
+  <div class="impact-card eco">
+    <div class="impact-label">📈 الأثر الاقتصادي</div>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+      <li style="font-size:13px;color:#D4C8FF;padding-right:14px;position:relative;">
+        <span style="position:absolute;right:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--gold);display:block;"></span>
+        خريجون أكثر مهارةً وكفاءةً
+      </li>
+      <li style="font-size:13px;color:#D4C8FF;padding-right:14px;position:relative;">
+        <span style="position:absolute;right:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--gold);display:block;"></span>
+        توافق أفضل مع متطلبات سوق العمل
+      </li>
+      <li style="font-size:13px;color:#D4C8FF;padding-right:14px;position:relative;">
+        <span style="position:absolute;right:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--gold);display:block;"></span>
+        معدلات توظيف أعلى للخريجين
+      </li>
+    </ul>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <span>© 2026 مساري — Business Model Canvas</span>
+  <div class="dots">
+    <div class="dot" style="background:var(--purple);"></div>
+    <div class="dot" style="background:var(--indigo);"></div>
+    <div class="dot" style="background:var(--gold);"></div>
+  </div>
+</footer>
+
+</body>
+</html>
